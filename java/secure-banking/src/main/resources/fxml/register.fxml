@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.banking.controller.RegisterController"
+      style="-fx-background-color: #1a252f;">
+
+    <!-- Left branding panel -->
+    <VBox alignment="CENTER" spacing="16" HBox.hgrow="ALWAYS"
+          style="-fx-background-color: #2c3e50; -fx-padding: 60;">
+        <Label text="🏦" style="-fx-font-size: 64px;"/>
+        <Label text="Secure Banking" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        <Label text="Join thousands of secure users" style="-fx-font-size: 14px; -fx-text-fill: #bdc3c7;"/>
+        <Separator style="-fx-background-color: #34495e;" maxWidth="200"/>
+        <VBox spacing="10" alignment="CENTER_LEFT" maxWidth="300">
+            <Label text="✓  Free to open" style="-fx-text-fill: #2ecc71; -fx-font-size: 13px;"/>
+            <Label text="✓  Instant account number" style="-fx-text-fill: #2ecc71; -fx-font-size: 13px;"/>
+            <Label text="✓  Multiple account types" style="-fx-text-fill: #2ecc71; -fx-font-size: 13px;"/>
+        </VBox>
+    </VBox>
+
+    <!-- Right form -->
+    <VBox alignment="CENTER" spacing="18" prefWidth="480"
+          style="-fx-background-color: #f8f9fa; -fx-padding: 60;">
+        <Label text="Create Account" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Label text="Fill in your details to get started" style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d;"/>
+
+        <VBox spacing="6" maxWidth="360">
+            <Label text="Full Name" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+            <TextField fx:id="fullNameField" promptText="John Doe"
+                       style="-fx-font-size: 14px; -fx-pref-height: 44px; -fx-background-radius: 8;
+                              -fx-border-color: #dde; -fx-border-radius: 8; -fx-padding: 0 12;"/>
+        </VBox>
+
+        <VBox spacing="6" maxWidth="360">
+            <Label text="Email Address" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+            <TextField fx:id="emailField" promptText="you@example.com"
+                       style="-fx-font-size: 14px; -fx-pref-height: 44px; -fx-background-radius: 8;
+                              -fx-border-color: #dde; -fx-border-radius: 8; -fx-padding: 0 12;"/>
+        </VBox>
+
+        <VBox spacing="6" maxWidth="360">
+            <Label text="Password" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+            <PasswordField fx:id="passwordField" promptText="Min. 6 characters"
+                           style="-fx-font-size: 14px; -fx-pref-height: 44px; -fx-background-radius: 8;
+                                  -fx-border-color: #dde; -fx-border-radius: 8; -fx-padding: 0 12;"/>
+        </VBox>
+
+        <VBox spacing="6" maxWidth="360">
+            <Label text="Confirm Password" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+            <PasswordField fx:id="confirmPasswordField" promptText="Repeat password"
+                           style="-fx-font-size: 14px; -fx-pref-height: 44px; -fx-background-radius: 8;
+                                  -fx-border-color: #dde; -fx-border-radius: 8; -fx-padding: 0 12;"/>
+        </VBox>
+
+        <Label fx:id="errorLabel" text="" wrapText="true" maxWidth="360"
+               style="-fx-text-fill: #e74c3c; -fx-font-size: 12px;"/>
+        <Label fx:id="successLabel" text="" wrapText="true" maxWidth="360"
+               style="-fx-text-fill: #27ae60; -fx-font-size: 12px;"/>
+
+        <Button text="Register" onAction="#handleRegister"
+                prefWidth="360" prefHeight="46"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 15px;
+                       -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 8;"/>
+
+        <Button text="Back to Login" onAction="#handleBack"
+                prefWidth="360" prefHeight="42"
+                style="-fx-background-color: transparent; -fx-text-fill: #2980b9; -fx-font-size: 13px;
+                       -fx-cursor: hand; -fx-border-color: #2980b9; -fx-border-radius: 8;
+                       -fx-background-radius: 8; -fx-font-weight: bold;"/>
+    </VBox>
+</HBox>

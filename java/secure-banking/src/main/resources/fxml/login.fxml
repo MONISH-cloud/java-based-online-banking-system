@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.banking.controller.LoginController"
+      style="-fx-background-color: #1a252f;">
+
+    <!-- Left branding panel -->
+    <VBox alignment="CENTER" spacing="16" HBox.hgrow="ALWAYS"
+          style="-fx-background-color: #2c3e50; -fx-padding: 60;">
+        <Label text="🏦" style="-fx-font-size: 64px;"/>
+        <Label text="Secure Banking" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        <Label text="Your money, protected with" style="-fx-font-size: 14px; -fx-text-fill: #bdc3c7;"/>
+        <Label text="AES-256 Encryption" style="-fx-font-size: 14px; -fx-text-fill: #3498db; -fx-font-weight: bold;"/>
+        <Separator style="-fx-background-color: #34495e;" maxWidth="200"/>
+        <VBox spacing="10" alignment="CENTER_LEFT" maxWidth="300">
+            <Label text="✓  Bank-grade security" style="-fx-text-fill: #2ecc71; -fx-font-size: 13px;"/>
+            <Label text="✓  Encrypted balances" style="-fx-text-fill: #2ecc71; -fx-font-size: 13px;"/>
+            <Label text="✓  Transaction PIN protection" style="-fx-text-fill: #2ecc71; -fx-font-size: 13px;"/>
+            <Label text="✓  Full audit logging" style="-fx-text-fill: #2ecc71; -fx-font-size: 13px;"/>
+        </VBox>
+    </VBox>
+
+    <!-- Right login form -->
+    <VBox alignment="CENTER" spacing="20" prefWidth="480"
+          style="-fx-background-color: #f8f9fa; -fx-padding: 60;">
+        <Label text="Welcome Back" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Label text="Sign in to your account" style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d;"/>
+
+        <VBox spacing="6" maxWidth="360">
+            <Label text="Email Address" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+            <TextField fx:id="emailField" promptText="you@example.com"
+                       style="-fx-font-size: 14px; -fx-pref-height: 44px; -fx-background-radius: 8;
+                              -fx-border-color: #dde; -fx-border-radius: 8; -fx-padding: 0 12;"/>
+        </VBox>
+
+        <VBox spacing="6" maxWidth="360">
+            <Label text="Password" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+            <PasswordField fx:id="passwordField" promptText="Enter your password"
+                           style="-fx-font-size: 14px; -fx-pref-height: 44px; -fx-background-radius: 8;
+                                  -fx-border-color: #dde; -fx-border-radius: 8; -fx-padding: 0 12;"/>
+        </VBox>
+
+        <Label fx:id="errorLabel" text="" wrapText="true" maxWidth="360"
+               style="-fx-text-fill: #e74c3c; -fx-font-size: 12px;"/>
+
+        <Button fx:id="loginButton" text="Sign In" onAction="#handleLogin"
+                prefWidth="360" prefHeight="46"
+                style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-size: 15px;
+                       -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 8;"/>
+
+        <Separator maxWidth="360"/>
+
+        <VBox spacing="8" alignment="CENTER">
+            <Label text="Don't have an account?" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+            <Button text="Create New Account" onAction="#handleRegister"
+                    prefWidth="360" prefHeight="42"
+                    style="-fx-background-color: transparent; -fx-text-fill: #2980b9; -fx-font-size: 13px;
+                           -fx-cursor: hand; -fx-border-color: #2980b9; -fx-border-radius: 8;
+                           -fx-background-radius: 8; -fx-font-weight: bold;"/>
+        </VBox>
+    </VBox>
+</HBox>
